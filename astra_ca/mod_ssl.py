@@ -12,13 +12,10 @@ from cryptography.hazmat.primitives.serialization import pkcs7
 
 logger = logging.getLogger(os.path.basename(__file__))
 
-
-# Больше не используется, раньше вызывалась из nss.get_cert_chain_pem
-#->def cert_der2pem(der):
-#->    """Конвертировать сертификат из формата DER в PEM"""
-#->    cert_x509 = x509.load_der_x509_certificate(der, backend=default_backend())
-#->    return cert_x509.public_bytes(serialization.Encoding.PEM)
-
+def cert_der2pem(der):
+    """Конвертировать сертификат из формата DER в PEM"""
+    cert_x509 = x509.load_der_x509_certificate(der, backend=default_backend())
+    return cert_x509.public_bytes(serialization.Encoding.PEM)
 
 def cert_chain2pkcs7(cert_obj_chain, form="PEM"):
     """Закодировать цепочку сертификатов в формат PKCS#7 (PEM и DER)"""

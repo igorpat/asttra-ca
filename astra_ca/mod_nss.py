@@ -99,18 +99,26 @@ def get_cert_chain_pem(cert):
             cert_obj = cert_obj_tuple[-1]
         else:
             raise ValueEroor("Пустой никнейм")
-    chain_der = cert_obj.get_cert_chain()
+    #chain_der = cert_obj.get_cert_chain()
     #logger.debug("--- chain_der type: %s", type(chain_der)) # --- chain_der type: <class 'tuple'>
+    #logger.debug("--- chain_der: %s", str(chain_der))
+    #chain_pem = []
+    #for der in chain_der:
+    #    #-> pem = mod_ssl.cert_der2pem(der.der_data)
+    #    si_obj = nss.SecItem(der) #->
+    #    pem = si_obj.to_base64(pem_tipe="CERTIFICATE") #->
+    #    chain_pem.append(pem)
+    #if len(chain_pem) == 0:
+    #    raise ValueError("Пустая цепочка сертификатов")
+    #return chain_pem
+    cert_obj_chain = cert_obj.get_cert_chain()
     chain_pem = []
-    for der in chain_der:
-        #-> pem = mod_ssl.cert_der2pem(der.der_data)
-        si_obj = nss.SecItem(der) #->
-        pem = si_obj.to_base64(pem_tipe="CERTIFICATE") #->
+    for cert_obj in cert_obj_chain:
+        pem = mod_ssl.cert_der2pem(cert_obj.der_data)
         chain_pem.append(pem)
     if len(chain_pem) == 0:
         raise ValueError("Пустая цепочка сертификатов")
     return chain_pem
-
 
 #->def get_cert_chain_pkcs7(cert, form="PEM"):
 #->    """Получить цепочку сертификатов PKCS#7 по заданному cert (id сертификата или объект сертификата) в формате form"""
@@ -136,7 +144,7 @@ def get_cert_chain_pkcs7(cert, form="DER"):
         return None
     tmpfile = open("/dev/shm/chain.p7b", "rb")
     pkcs7 = tmpfile.read()
-    os.system("rm /dev/shm/chain.p7b")
+    #os.system("rm /dev/shm/chain.p7b")
     return pkcs7
 
 def certutil_from_dict(dct):

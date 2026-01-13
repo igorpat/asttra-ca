@@ -32,6 +32,7 @@ import sys
 import re
 import json
 import xmltodict
+import base64
 from urllib.parse import unquote
 
 logging.basicConfig(level=logging.DEBUG)
@@ -70,6 +71,17 @@ def application(environ, start_response):
     elif environ.get('REQUEST_URI',"") == "/ca/rest/account/logout":
         start_response('200 OK', [('Content-Type', 'text/xml')])
         return [b'']
+    elif environ.get('REQUEST_URI',"") == "/ca/ee/ca/getCertChain": # Запрос ipa-ca-install
+        cert_id = "caSigningCert cert-pki-ca"
+        logger.debug("* getCertChain cert_id: %s", cert_id) # caSigningCert cert-pki-ca
+        pkcs7 = mod_nss.get_cert_chain_pkcs7(cert_id)
+        
+        p7b64 = base64.b64encode(pkcs7)
+        logger.debug("* getCertChain p7b64: %s", p7b64)
+        response = { "Response" : {"Status": "0", "ChainBase64" : p7b64.decode()}}
+        logger.debug("* getCertChain response %s", response)
+        start_response('200 OK', [('Content-Type', 'application/json')])
+        return [json.dumps(response).encode()]
     # Центры сертификации /ca/rest/authorities
     elif re.match(r'/ca/rest/authorities/.*/chain', environ.get('REQUEST_URI','')): # /ca/rest/authorities/bf2bf802-43c4-4cd8-ac09-5bd0b47b2023/chain
         cert_id = environ['REQUEST_URI'].split("/")[-2]
@@ -79,6 +91,7 @@ def application(environ, start_response):
         if type(pkcs7) is bytes:
             start_response('200 OK', [('Content-Type', 'application/pkcs7-mime')])
             return [ pkcs7 ]
+
     elif re.match(r'/ca/rest/authorities/.*/cert', environ.get('REQUEST_URI',"")): # /ca/rest/authorities/bf2bf802-43c4-4cd8-ac09-5bd0b47b2023/cert
         start_response('200 OK', [('Content-Type', 'application/pkix-cert')])
         cert_id = environ['REQUEST_URI'].split("/")[-2]
