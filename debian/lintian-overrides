@@ -1,0 +1,6 @@
+# man-страницы не нужны для служебных файлов
+no-manual-page [usr/bin/pki-tomcatd]
+no-manual-page [usr/sbin/ldbm]
+no-manual-page [usr/sbin/pkispawn]
+# веб-приложение создано только под Apache 2
+web-application-works-only-with-apache astra-ca.conf [etc/apache2/conf-available/astra-ca.conf]

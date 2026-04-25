@@ -1,3 +1,9 @@
+astra-ca (0.1.1) UNRELEASED; urgency=low
+
+  * Исправлена дебианизация
+
+ -- Vasily Parfenov <vparfenov@astralinux.ru>  Sat, 17 Jan 2026 17:10:48 +0300
+
 astra-ca (0.1.0) UNRELEASED; urgency=low
 
   * Первая сборка

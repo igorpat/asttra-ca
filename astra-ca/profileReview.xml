@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xml>
+ <output>
+  <set>
+   <requestNotes></requestNotes>
+   <requestType>enrollment</requestType>
+   <record>
+    <list>
+     <record>
+      <set>
+       <conDesc>This constraint accepts the subject name that matches CN=.*</conDesc>
+       <policyId>1</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>name</defId>
+           <defConstraint></defConstraint>
+           <defName>Subject Name</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(subject)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates a User-Supplied Certificate Subject Name to the request.</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>This constraint rejects the validity that is not between 720 days.</conDesc>
+       <policyId>2</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>notBefore</defId>
+           <defConstraint></defConstraint>
+           <defName>Not Before</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(notbefore)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>notAfter</defId>
+           <defConstraint></defConstraint>
+           <defName>Not After</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(notafter)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates a Certificate Validity to the request. The default values are Range=720 in days</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>This constraint accepts the key only if Key Type=RSA, Key Parameters =1024,2048,3072,4096</conDesc>
+       <policyId>3</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>TYPE</defId>
+           <defConstraint>readonly</defConstraint>
+           <defName>Key Type</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(key_type)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>LEN</defId>
+           <defConstraint>readonly</defConstraint>
+           <defName>Key Length</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(key_len)d</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>KEY</defId>
+           <defConstraint>readonly</defConstraint>
+           <defName>Key</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(key)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates a User-Supplied Certificate Key to the request.</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>No Constraint</conDesc>
+       <policyId>4</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>critical</defId>
+           <defConstraint>readonly</defConstraint>
+           <defName>Criticality</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(akid_crit)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyid</defId>
+           <defConstraint>readonly</defConstraint>
+           <defName>Key ID</defName>
+           <defSyntax>string</defSyntax>
+           <defVal>%(akid)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates an Authority Key Identifier Extension (2.5.29.35) to the request.</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>No Constraint</conDesc>
+       <policyId>5</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>authInfoAccessCritical</defId>
+           <defConstraint></defConstraint>
+           <defName>Criticality</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(aia_crit)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>authInfoAccessGeneralNames</defId>
+           <defConstraint></defConstraint>
+           <defName>General Names</defName>
+           <defSyntax>string_list</defSyntax>
+           <defVal>%(aia)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates a Authority Info Access Extension (1.3.6.1.5.5.7.1.1) to the request. The default values are Criticality=false, Record #0{Method:1.3.6.1.5.5.7.48.1,Location Type:URIName,Location:,Enable:true}</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>This constraint accepts the Key Usage extension, if present, only when Criticality=true, Digital Signature=true, Non-Repudiation=false, Key Encipherment=true, Data Encipherment=true, Key Agreement=false, Key Certificate Sign=false, Key CRL Sign=false, Encipher Only=false, Decipher Only=false</conDesc>
+       <policyId>6</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>keyUsageCritical</defId>
+           <defConstraint></defConstraint>
+           <defName>Criticality</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_crit)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageDigitalSignature</defId>
+           <defConstraint></defConstraint>
+           <defName>Digital Signature</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_digital_signature)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageNonRepudiation</defId>
+           <defConstraint></defConstraint>
+           <defName>Non-Repudiation</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_non_repudiation)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageKeyEncipherment</defId>
+           <defConstraint></defConstraint>
+           <defName>Key Encipherment</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_key_encipherment)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageDataEncipherment</defId>
+           <defConstraint></defConstraint>
+           <defName>Data Encipherment</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_data_encipherment)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageKeyAgreement</defId>
+           <defConstraint></defConstraint>
+           <defName>Key Agreement</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_key_agreement)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageKeyCertSign</defId>
+           <defConstraint></defConstraint>
+           <defName>Key CertSign</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_key_cert_sign)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageCrlSign</defId>
+           <defConstraint></defConstraint>
+           <defName>CRL Sign</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_key_crl_sign)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageEncipherOnly</defId>
+           <defConstraint></defConstraint>
+           <defName>Encipher Only</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_encipher_only)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>keyUsageDecipherOnly</defId>
+           <defConstraint></defConstraint>
+           <defName>Decipher Only</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(ku_decipher_only)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates a Key Usage Extension (2.5.29.15) to the request. The default values are Criticality=true, Digital Signature=true, Non-Repudiation=false, Key Encipherment=true, Data Encipherment=true, Key Agreement=false, Key Certificate Sign=false, Key CRL Sign=false, Encipher Only=false, Decipher Only=false</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>No Constraint</conDesc>
+       <policyId>7</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>exKeyUsageCritical</defId>
+           <defConstraint></defConstraint>
+           <defName>Criticality</defName>
+           <defSyntax>boolean</defSyntax>
+           <defVal>%(eku_crit)s</defVal>
+          </set>
+         </defList>
+         <defList>
+          <set>
+           <defId>exKeyUsageOIDs</defId>
+           <defConstraint></defConstraint>
+           <defName>Comma-Separated list of Object Identifiers</defName>
+           <defSyntax>string_list</defSyntax>
+           <defVal>%(eku_oids)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates an Extended Key Usage Extension () to the request. The default values are Criticality=false, OIDs=1.3.6.1.5.5.7.3.2</defDesc>
+      </set>
+     </record>
+     <record>
+      <set>
+       <conDesc>This constraint accepts only the Signing Algorithms of SHA256withRSA,SHA512withRSA,SHA256withEC,SHA384withRSA,SHA384withEC,SHA512withEC,SHA256withRSA/PSS,SHA384withRSA/PSS,SHA512withRSA/PSS</conDesc>
+       <policyId>8</policyId>
+       <defList>
+        <list>
+         <defList>
+          <set>
+           <defId>signingAlg</defId>
+           <defConstraint>SHA256withRSA,SHA384withRSA,SHA512withRSA,SHA1withRSA,SHA256withRSA/PSS,SHA384withRSA/PSS,SHA512withRSA/PSS</defConstraint>
+           <defName>Signing Algorithm</defName>
+           <defSyntax>choice</defSyntax>
+           <defVal>%(sign_alg)s</defVal>
+          </set>
+         </defList>
+        </list>
+       </defList>
+       <defDesc>This default populates the Certificate Signing Algorithm. The default values are Algorithm=SHA256withRSA</defDesc>
+      </set>
+     </record>
+    </list>
+   </record>
+   <profileDesc>This certificate profile is for enrolling subsystem certificates.</profileDesc>
+   <inputList>
+    <list>
+     <inputList>
+      <set>
+       <inputId>cert_request_type</inputId>
+       <inputName>Certificate Request Type</inputName>
+       <inputVal>%(req_type)s</inputVal>
+       <inputSyntax>cert_request_type</inputSyntax>
+       <inputConstraint></inputConstraint>
+      </set>
+     </inputList>
+     <inputList>
+      <set>
+       <inputId>cert_request</inputId>
+       <inputName>Certificate Request</inputName>
+       <inputVal>%(req)s</inputVal>
+       <inputSyntax>cert_request</inputSyntax>
+       <inputConstraint></inputConstraint>
+      </set>
+     </inputList>
+     <inputList>
+      <set>
+       <inputId>requestor_name</inputId>
+       <inputName>Requestor Name</inputName>
+       <inputVal></inputVal>
+       <inputSyntax>string</inputSyntax>
+       <inputConstraint></inputConstraint>
+      </set>
+     </inputList>
+     <inputList>
+      <set>
+       <inputId>requestor_email</inputId>
+       <inputName>Requestor Email</inputName>
+       <inputVal></inputVal>
+       <inputSyntax>string</inputSyntax>
+       <inputConstraint></inputConstraint>
+      </set>
+     </inputList>
+     <inputList>
+      <set>
+       <inputId>requestor_phone</inputId>
+       <inputName>Requestor Phone</inputName>
+       <inputVal></inputVal>
+       <inputSyntax>string</inputSyntax>
+       <inputConstraint></inputConstraint>
+      </set>
+     </inputList>
+    </list>
+   </inputList>
+   <errorCode>%(error_code)s</errorCode>
+   <requestModificationTime>%(modify_time)s</requestModificationTime>
+   <profileRemoteAddr>%(remote_ip)s</profileRemoteAddr>
+   <profileName>Manual Subsystem Certificate Enrollment</profileName>
+   <profileApprovedBy>%(approved)s</profileApprovedBy>
+   <requestOwner></requestOwner>
+   <profileId>%(profile)s</profileId>
+   <profileRemoteHost>%(remote_host)s</profileRemoteHost>
+   <profileIsVisible>%(visible)s</profileIsVisible>
+   <requestId>%(req_id)s</requestId>
+   <errorReason></errorReason>
+   <requestStatus>%(request_status)s</requestStatus>
+   <requestCreationTime>%(create_time)s</requestCreationTime>
+   <outputList>
+    <list>
+     <outputList>
+      <set>
+       <outputId>pretty_cert</outputId>
+       <outputSyntax>pretty_print</outputSyntax>
+       <outputVal></outputVal>
+       <outputName>Certificate Pretty Print</outputName>
+       <outputConstraint></outputConstraint>
+      </set>
+     </outputList>
+     <outputList>
+      <set>
+       <outputId>b64_cert</outputId>
+       <outputSyntax>pretty_print</outputSyntax>
+       <outputVal>%(output_value)s</outputVal>
+       <outputName>Certificate Base-64 Encoded</outputName>
+       <outputConstraint></outputConstraint>
+      </set>
+    </outputList>
+
+    </list>
+   </outputList>
+   <profileSetId>serverCertSet</profileSetId>
+  </set>
+ </output>
+</xml>

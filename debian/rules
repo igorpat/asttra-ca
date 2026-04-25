@@ -8,9 +8,16 @@
 
 override_dh_auto_build:
 	install --mode=755 pkispawn.sh pkispawn
-
+	install --mode=755 ldbm.py ldbm
+	install --mode=755 load_profiles.py load_profiles
 override_dh_auto_clean:
-	rm --force pkispawn
+	dh_auto_clean
+	rm --force pkispawn ldbm load_profiles
+	rm --recursive --force build dist *.egg-info .pytest_cache
+	find . -type d -name '__pycache__' -prune -exec rm -rf {} +
+	find . -type f \( -name '*.pyc' -o -name '*.pyo' -o -name '*.pyd' \) -delete
 
 override_dh_auto_test:
 	for i in *.sh; do bash -n $$i; done
+	python3 -m py_compile astra_ca/*.py
+	python3 -m py_compile astra-ca/wsgi.py

@@ -1,6 +1,7 @@
----
 variables:
+  DEVOS_CI_NO_MAPPING: v2
   ASTRA_TARGET_DISTR: astra-1.8
+  DEVOS_CI_DEPLOY_DEVEL_CI: "yes"
 include:
   - project: devops/gitlab-ci
     file: astra-package.yml

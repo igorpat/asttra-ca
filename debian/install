@@ -1,23 +1,33 @@
 apache2/conf-available/astra-ca.conf /etc/apache2/conf-available/
 apache2/sites-available/astra-ca.conf /etc/apache2/sites-available/
-apache2/getStatus /var/www/html/
+
+# отвеч. по https://ipasrv.testdomain.test/pki/rest/info
+apache2/info /var/www/html/pki/rest/
 #apache2/ports.conf /etc/apache2/ - нельзя заменять файлы другого пакета
 
 astra-ca/wsgi.py /usr/share/astra-ca/
+astra-ca/*.xml /usr/share/astra-ca/
 astra_ca/* /usr/lib/python3/dist-packages/astra_ca/
-default.ini /etc/pki/astra-ca/
+default_CA.ini /etc/pki/astra-ca/
+default_KRA.ini /etc/pki/astra-ca/
 pkispawn /usr/sbin
-ldbm.py /usr/sbin
+ldbm /usr/sbin
+
 
 misc/VERSION /usr/share/pki/
-misc/CS.cfg /etc/pki/astra-ca/
+misc/CS.cfg /var/lib/pki/pki-tomcat/conf/ca/
+misc/kra/CS.cfg /var/lib/pki/pki-tomcat/conf/kra/
 misc/password.conf /etc/pki/pki-tomcat/
 misc/server.xml /etc/pki/pki-tomcat/
-misc/password.conf /etc/pki/pki-tomcat/alias/
 misc/version.sh /usr/share/tomcat9/bin/
 misc/pki-tomcat /etc/default/
-misc/pki-tomcatd@.service /etc/systemd/system/
+misc/pki-tomcatd@.service /lib/systemd/system/
+misc/pki-tomcatd /usr/bin/
 
-misc/pki-tomcatd.sh /usr/bin/
+load_profiles /usr/sbin/
+misc/profiles/*.cfg /usr/share/pki/profiles/ca
 
 ldap/*.ldif /etc/pki
+ldap/kra/*.ldif /etc/pki/kra
+misc/acme/database/* /usr/share/pki/acme/database/
+misc/acme/conf/* /etc/pki/pki-tomcat/acme/

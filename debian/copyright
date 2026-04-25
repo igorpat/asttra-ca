@@ -3,11 +3,11 @@ Upstream-Name: astra-ca
 Source: https://astralinux.ru
 
 Files: *
-Copyright: 2017, LLC “RusBITech-Astra”
+Copyright: 2025, Igor Patrikeev <ipatrikeev@astralinux.ru>
 License: GPL-2
 
 Files: debian/*
-Copyright: 2017, LLC “RusBITech-Astra”
+Copyright: 2025, Igor Patrikeev <ipatrikeev@astralinux.ru>
 License: GPL-2
 
 License: GPL-2

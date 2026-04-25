@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xml>
+ <header>
+  <noCertImport>true</noCertImport>
+  <requestId>%(request_id)s</requestId>
+ </header>
+ <fixed>
+  <scheme>http</scheme>
+  <port>%(port)s</port>
+  <agentHost>%(agent_host)s</agentHost>
+  <host>%(host)s</host>
+  <requestId>%(request_id)s</requestId>
+  <authorityName>Certificate Manager</authorityName>
+  <agentPort>%(agent_port)s</agentPort>
+ </fixed>
+ <records>
+  <record>
+   <certFingerprint>%(cert_fingerprint)s</certFingerprint>
+   <pkcs7ChainBase64>%(pkcs7_chain_base64)s</pkcs7ChainBase64>
+   <serialNo>%(serial_no)d</serialNo>
+   <certPrettyPrint>%(cert_pretty_print)s</certPrettyPrint>
+   <base64Cert>%(base64_cert)s</base64Cert>
+  </record>
+ </records>
+</xml>

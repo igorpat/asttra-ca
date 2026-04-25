@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xml>
+ <output>
+  <set>
+   <errorReason></errorReason>
+   <requestType>enrollment</requestType>
+   <profileId>caSubsystemCert</profileId>
+   <requestId>%(request_id)s</requestId>
+   <errorCode>%(error_code)s</errorCode>
+   <requestStatus>%(request_status)s</requestStatus>
+   <op>approve</op>
+   <outputList>
+    <set>
+     <outputId>b64_cert</outputId>
+     <outputSyntax>pretty_print</outputSyntax>
+     <outputVal>%(output_value)s</outputVal>
+     <outputName>Certificate Base-64 Encoded</outputName>
+     <outputConstraint></outputConstraint>
+    </set>
+   </outputList>
+  </set>
+ </output>
+</xml>
+
+
